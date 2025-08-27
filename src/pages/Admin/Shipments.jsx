@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { Link } from "react-router-dom";
 import "../../styles/admin/Shipment.css";
 
@@ -18,6 +18,104 @@ const Shipments = () => {
     const matchesStatus = statusFilter ? shipment.status === statusFilter : true;
     return matchesSearch && matchesStatus;
   });
+
+
+  //   useEffect(() => {
+  //   async function fetchShipments() {
+  //     try {
+  //       const res = await fetch("http://localhost:3000/shipments");
+  //       if (!res.ok) {
+  //         throw new Error(`Error: ${res.status}`);
+  //       }
+  //       const data = await res.json();
+  //       setShipments(data);   // ✅ save API data
+  //     } catch (err) {
+  //       setError("Failed to load shipments");
+  //       console.error(err);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   }
+
+  //   fetchShipments();
+  // }, []);
+
+  // const [shipments, setShipments] = useState([]);
+  // const [loading, setLoading] = useState(true);
+  // const [error, setError] = useState(null);
+
+  // useEffect(() => {
+  //   async function fetchShipments() {
+  //     try {
+  //       const res = await fetch("http://localhost:3000/shipments");
+  //       if (!res.ok) {
+  //         throw new Error(Error: ${res.status});
+  //       }
+  //       const data = await res.json();
+
+  //       // Check if API returns array or object
+  //       console.log("API response:", data);
+
+  //       setShipments(Array.isArray(data) ? data : data.shipments || []);
+  //     } catch (err) {
+  //       setError("Failed to load shipments");
+  //       console.error(err);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   }
+
+  //   fetchShipments();
+  // }, []);
+
+  // if (loading) return <p>Loading shipments...</p>;
+  // if (error) return <p>{error}</p>;
+
+  // useEffect(() => {
+  //   async function fetchShipments() {
+  //     try {
+  //       const res = await fetch("http://localhost:3000/shipments"); // ✅ backend URL
+  //       if (!res.ok) {
+  //         throw new Error(`Error: ${res.status}`);
+  //       }
+  //       const data = await res.json();
+
+  //       console.log("API response:", data); // check response
+  //       setShipments(Array.isArray(data) ? data : data.shipments || []);
+  //     } catch (err) {
+  //       setError("Failed to load shipments");
+  //       console.error(err);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   }
+
+  //   fetchShipments();
+  // }, []);
+
+  // const fetchShipments = async () => {
+  //   try {
+  //     setLoading(true); // ✅ now this will work
+  //     const response = await fetch("http://localhost:3000/shipments");
+  //     const data = await response.json();
+  //     console.log("API response:", data);
+
+  //     if (data.data) {
+  //       setShipments(data.data);
+  //     }
+  //   } catch (err) {
+  //     setError(err.message || "Something went wrong");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+  // useEffect(() => {
+  //   fetchShipments();
+  // }, []);
+
+  // if (loading) return <p>Loading shipments...</p>;
+  // if (error) return <p>Error: {error}</p>;
 
   return (
     <div className="shipments-container">
@@ -63,3 +161,4 @@ const Shipments = () => {
 };
 
 export default Shipments;
+

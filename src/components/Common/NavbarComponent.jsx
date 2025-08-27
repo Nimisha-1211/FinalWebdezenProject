@@ -20,17 +20,17 @@ function Navbar() {
           <button className="dropbtn">About Us▾</button>
           <div className="dropdown-content">
             <Link to="/aboutus">Company</Link>
-            <a href="#team">Team</a>
-            <a href="#careers">Careers</a>
+            <Link to="/team">Team</Link>
+             <Link to="/careers">Careers</Link>
           </div>
         </div>
 
         <div className="dropdown">
           <button className="dropbtn">Services ▾</button>
           <div className="dropdown-content">
-            <a href="#logistics">Logistics</a>
-            <a href="#consulting">Consulting</a>
-            <a href="#support">Support</a>
+            <Link to="/logistics">Logistics</Link>
+             <Link to="/consulting">Consulting</Link>
+             <Link to="/support">Support</Link>
           </div>
         </div>
 

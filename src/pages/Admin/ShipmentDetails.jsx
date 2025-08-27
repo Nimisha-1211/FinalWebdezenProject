@@ -19,6 +19,21 @@ const ShipmentDetails = () => {
     return <p className="no-results">Shipment not found.</p>;
   }
 
+      useEffect(() => {
+    async function fetchData() {
+      try {
+        const res = await fetch("http://localhost:3000/shipments", {
+          method: "GET"
+        });
+        const data = await res.json();
+        console.log(data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    }
+    fetchData();
+  }, []);
+
   return (
     <div className="shipment-details">
       <h2>Shipment Overview</h2>

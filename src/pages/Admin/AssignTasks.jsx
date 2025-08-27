@@ -1,4 +1,4 @@
-import React from "react";
+import React ,{useEffect,useState}from "react";
 import { useNavigate } from "react-router-dom";
 
 const AssignTasks = () => {
@@ -26,6 +26,21 @@ const AssignTasks = () => {
       route: "/admin/assign-route",
     },
   ];
+
+      useEffect(() => {
+    async function fetchData() {
+      try {
+        const res = await fetch("http://localhost:3000/shipments", {
+          method: "GET"
+        });
+        const data = await res.json();
+        console.log(data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    }
+    fetchData();
+  }, []);
 
   return (
     <div style={{ padding: "20px" }}>

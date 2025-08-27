@@ -5,6 +5,11 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import NavbarComponent from "./components/Common/NavbarComponent.jsx";
 import HomePage from "./pages/LandingPage/HomePage.jsx";
 import AboutUsPage from "./pages/LandingPage/AboutUsPage.jsx";
+import Team from "./pages/LandingPage/Team.jsx"
+import Careers from "./pages/LandingPage/Careers.jsx";
+import Logistics from "./pages/LandingPage/Logistics.jsx";
+import Consulting from "./pages/LandingPage/Consulting.jsx";
+import Support from "./pages/LandingPage/Support.jsx";
 
 // Auth Page
 import LoginPage from "./pages/auth/LoginPage.jsx";
@@ -59,6 +64,11 @@ function App() {
           {/* Landing page */}
           <Route path="/" element={<HomePage/>} />
           <Route path="/aboutus" element={<AboutUsPage/>} />
+            <Route path="/team" element={<Team/>} />
+             <Route path="/careers" element={<Careers/>} />
+             <Route path="/logistics" element={<Logistics/>} />
+             <Route path="/consulting" element={<Consulting/>} />
+             <Route path="/support" element={<Support/>} />
 
           {/* Auth Route */}
           <Route path="/login" element={<LoginPage />} />

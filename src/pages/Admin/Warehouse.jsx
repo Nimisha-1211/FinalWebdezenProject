@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import "../../styles/admin/Warehouse.css";
+import {v4 as uuidv4} from "uuid"
 
 import InventoryTable from "../../components/Admin/InventoryTable";
 import WarehouseItem from "../../components/Admin/WarehouseItem";
@@ -54,6 +55,7 @@ const Warehouse = () => {
   };
 
   return (
+    
     <div className="container mt-4">
       <ToastContainer />
       <div className="card-box">
