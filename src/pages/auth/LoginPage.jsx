@@ -1,183 +1,7 @@
-
-// import React, { useState } from 'react';
-// import { useNavigate } from 'react-router-dom';
-// import "../../styles/auth/Login.css"
-
-// const roles = [
-//   { name: 'Admin', icon: '🧑‍💼' },
-//   { name: 'Warehouse Manager', icon: '🏢' },
-//   { name: 'Delivery Staff', icon: '🚚' },
-//   { name: 'User', icon: '👤' }, // ✅ Added User role
-// ];
-
-// function LoginPage() {
-//   const [selectedRole, setSelectedRole] = useState(null);
-//   const [isRegistering, setIsRegistering] = useState(false);
-//   const [formData, setFormData] = useState({
-//     name: '',
-//     email: '',
-//     password: '',
-//     confirmPassword: '',
-//     employment: ''
-//   });
-
-//   const navigate = useNavigate();
-
-//   const handleLoginClick = (role) => {
-//     setFormData((prev) => ({
-//       ...prev,
-//       employment: role,
-//     }));
-//     setSelectedRole(role);
-//   };
-
-//   const handleInputChange = (e) => {
-//     setFormData((prev) => ({
-//       ...prev,
-//       [e.target.name]: e.target.value,
-//     }));
-//   };
-
-//   const handleSubmit = async (e) => {
-//     e.preventDefault();
-
-//     const body = {
-//       method: 'POST',
-//       headers: { 'Content-Type': 'application/json' },
-//       body: JSON.stringify(formData)
-//     };
-
-//     if (isRegistering) {
-//       if (formData.password !== formData.confirmPassword) {
-//         alert("Passwords do not match!");
-//         return;
-//       }
-
-//       alert(
-//         `Registering ${formData.name} as ${selectedRole} with email: ${formData.email}`
-//       );
-
-//       try {
-//         const fetching = await fetch("http://localhost:3000/authentication/signup", body);
-//         const response = await fetching.json();
-//         console.log(response);
-//       } catch (error) {
-//         console.error("Registration error:", error);
-//       }
-
-//     } else {
-//       alert(
-//         `Logging in as ${selectedRole} with email: ${formData.email}`
-//       );
-
-//       try {
-//         const fetching = await fetch("http://localhost:3000/authentication/login", body);
-//         const response = await fetching.json();
-//         console.log(response);
-
-//         if (fetching.status === 201) {
-//           if (selectedRole === 'Admin') navigate('/admin');
-//           if (selectedRole === 'Warehouse Manager') navigate('/warehouse-dashboard');
-//           if (selectedRole === 'Delivery Staff') navigate('/delivery');
-//           if (selectedRole === 'User') navigate('/user'); // ✅ Added redirect
-//         }
-//       } catch (error) {
-//         console.error("Login error:", error);
-//       }
-//     }
-//   };
-
-//   return (
-//     <div className="container">
-//       <h1 className="title">Logistics Management System</h1>
-
-//       {!selectedRole ? (
-//         <div className="card-container">
-//           {roles.map((role) => (
-//             <div className="role-card" key={role.name}>
-//               <div className="icon">{role.icon}</div>
-//               <h2>{role.name}</h2>
-//               <button onClick={() => handleLoginClick(role.name)}>
-//                 Login as {role.name}
-//               </button>
-//             </div>
-//           ))}
-//         </div>
-//       ) : (
-//         <form className="login-form" onSubmit={handleSubmit}>
-//           <h2>{isRegistering ? 'Register' : 'Login'} as {selectedRole}</h2>
-
-//           {isRegistering && (
-//             <input
-//               type="text"
-//               name="name"
-//               placeholder="Full Name"
-//               required
-//               value={formData.name}
-//               onChange={handleInputChange}
-//             />
-//           )}
-
-//           <input
-//             type="email"
-//             name="email"
-//             placeholder="Email"
-//             required
-//             value={formData.email}
-//             onChange={handleInputChange}
-//           />
-
-//           <input
-//             type="password"
-//             name="password"
-//             placeholder="Password"
-//             required
-//             value={formData.password}
-//             onChange={handleInputChange}
-//           />
-
-//           {isRegistering && (
-//             <input
-//               type="password"
-//               name="confirmPassword"
-//               placeholder="Confirm Password"
-//               required
-//               value={formData.confirmPassword}
-//               onChange={handleInputChange}
-//             />
-//           )}
-
-//           <button type="submit">
-//             {isRegistering ? 'Register' : 'Login'}
-//           </button>
-
-//           <button
-//             type="button"
-//             onClick={() => setIsRegistering(!isRegistering)}
-//           >
-//             {isRegistering ? 'Already have an account? Login' : 'New user? Register'}
-//           </button>
-
-//           <button
-//             type="button"
-//             className="back"
-//             onClick={() => {
-//               setSelectedRole(null);
-//               setIsRegistering(false);
-//             }}
-//           >
-//             Back
-//           </button>
-//         </form>
-//       )}
-//     </div>
-//   );
-// }
-
-// export default LoginPage;
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { GoogleLogin } from '@react-oauth/google';
+import { jwtDecode } from "jwt-decode";
 import Footer from '../LandingPage/Footer';
 
 const roles = [
@@ -230,32 +54,98 @@ function LoginPage() {
         return;
       }
 
-      alert(`Registering ${formData.name} as ${selectedRole} with email: ${formData.email}`);
       try {
-        const fetching = await fetch("http://localhost:3000/authentication/signup", body);
+        const fetching = await fetch("http://localhost:3000/auth/signup", body);
         const response = await fetching.json();
         console.log(response);
+        if (fetching.status === 201) {
+          alert("Registration successful!");
+          redirectUser(selectedRole);
+        } else {
+          alert(response.message || "Registration failed");
+        }
       } catch (error) {
         console.error("Registration error:", error);
       }
     } else {
-      alert(`Logging in as ${selectedRole} with email: ${formData.email}`);
       try {
-        const fetching = await fetch("http://localhost:3000/authentication/login", body);
+        const fetching = await fetch("http://localhost:3000/auth/login", body);
         const response = await fetching.json();
         console.log(response);
 
-        if (fetching.status === 201) {
-          if (selectedRole === 'Admin') navigate('/admin');
-          if (selectedRole === 'Warehouse Manager') navigate('/warehouse-dashboard');
-          if (selectedRole === 'Delivery Staff') navigate('/delivery');
-          if (selectedRole === 'User') navigate('/user');
+        if (fetching.status === 200) {
+          redirectUser(selectedRole);
+        } else {
+          alert(response.message || "Login failed");
         }
       } catch (error) {
         console.error("Login error:", error);
       }
     }
   };
+
+  // ✅ Helper function to redirect based on role
+  const redirectUser = (role) => {
+    if (!role) {
+      console.error("No role found for redirect");
+      return;
+    }
+
+    const normalizedRole = role.toLowerCase();
+
+    if (normalizedRole === 'admin') navigate('/admin');
+    else if (normalizedRole === 'warehouse manager') navigate('/warehouse-dashboard');
+    else if (normalizedRole === 'delivery staff') navigate('/delivery');
+    else if (normalizedRole === 'user') navigate('/user');
+    else navigate('/'); // fallback
+  };
+
+
+
+  // ✅ Google login/signup handler
+  const handleGoogleLogin = async (credentialResponse) => {
+    try {
+      const token = credentialResponse.credential;
+      console.log("Google Token:", token);
+
+      // Decode user info from token
+      const decoded = jwtDecode(token);
+      console.log("Decoded:", decoded);
+
+      // Choose API based on Register/Login mode
+      const endpoint = isRegistering
+        ? "http://localhost:3000/auth/google-signup"
+        : "http://localhost:3000/auth/google-login";
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          googleId: decoded.sub,
+          email: decoded.email,
+          name: decoded.name,
+          picture: decoded.picture,
+          role: selectedRole || 'User'
+        }),
+      });
+
+      const data = await res.json();
+      console.log("Backend Response:", data);
+      console.log("Redirecting user with role:", selectedRole);
+
+      if (res.status === 200 || res.status === 201) {
+        redirectUser(data.user?.employment || selectedRole);
+
+      } else {
+        alert(data.message || "Google authentication failed");
+      }
+    } catch (err) {
+      console.error("Google login error:", err);
+    }
+  };
+
+
+
 
   return (
     <div className="container py-5">
@@ -346,9 +236,17 @@ function LoginPage() {
                     {isRegistering ? 'Register' : 'Login'}
                   </button>
 
+                  <div className="text-center mb-2">OR</div>
+
+                  {/* ✅ Google login button */}
+                  <GoogleLogin
+                    onSuccess={handleGoogleLogin}
+                    onError={() => console.log("Google login failed")}
+                  />
+
                   <button
                     type="button"
-                    className="btn btn-outline-primary w-100 mb-2"
+                    className="btn btn-outline-primary w-100 mb-2 mt-3"
                     onClick={() => setIsRegistering(!isRegistering)}
                   >
                     {isRegistering ? 'Already have an account? Login' : 'New user? Register'}
@@ -370,9 +268,8 @@ function LoginPage() {
           </div>
         </div>
       )}
-      <Footer/>
+      <Footer />
     </div>
-    
   );
 }
 

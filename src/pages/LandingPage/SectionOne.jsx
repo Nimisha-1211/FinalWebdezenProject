@@ -1,17 +1,18 @@
-import React from "react";
+// Section one.jsx                                                                                                                                                                                                                                         import React from "react";
 import "../../styles/Common/SectionOne.css"
-import Logisticsvideo from "../../assets/Logisticsvideo.mp4"
+import LogisticsLogo from "../../assets/logistics logo.jpg";
 const SectionOne = () => {
   return (
     <div className="section-one">
+      <img src={LogisticsLogo} alt="Background" className="background-image" />
       {/* Background Video */}
-      <video autoPlay loop muted playsInline className="background-video">
+      {/* <video autoPlay loop muted playsInline className="background-video">
         <source src={Logisticsvideo} type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-
+        //Your browser does not support the video tag.
+      //</video>
+ */}
       {/* Overlay Content */}
-      <div className="overlay">
+      <div className="text-left text-white p-20">
         <h1>
           PROVIDING DEDICATED <br />
           TRANSPORTATION SERVICES <br />
