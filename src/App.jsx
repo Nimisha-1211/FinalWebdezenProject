@@ -10,6 +10,7 @@ import Careers from "./pages/LandingPage/Careers.jsx";
 import Logistics from "./pages/LandingPage/Logistics.jsx";
 import Consulting from "./pages/LandingPage/Consulting.jsx";
 import Support from "./pages/LandingPage/Support.jsx";
+import ApplyForm from "./pages/LandingPage/ApplyForm.jsx";
 
 // Auth Page
 import LoginPage from "./pages/auth/LoginPage.jsx";
@@ -66,9 +67,11 @@ function App() {
           <Route path="/aboutus" element={<AboutUsPage/>} />
             <Route path="/team" element={<Team/>} />
              <Route path="/careers" element={<Careers/>} />
+             <Route path="/apply/:jobTitle" element={<ApplyForm />} />
              <Route path="/logistics" element={<Logistics/>} />
              <Route path="/consulting" element={<Consulting/>} />
              <Route path="/support" element={<Support/>} />
+             
 
           {/* Auth Route */}
           <Route path="/login" element={<LoginPage />} />
